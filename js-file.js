@@ -1,46 +1,61 @@
-console.log("Let's Start!");
+
+function playGame(){
+
 
 function getComputerChoice(){
-    let pcChoice = Math.floor(Math.random() * 3);
+    cChoice = Math.floor(Math.random() * 3);
+    if (cChoice === 0){
+        return "scissors";
+    } else if (cChoice === 1){
+        return "paper";
+    } else return "rock";
 
-    if (pcChoice === 1){
-        return "Rock";     
-   } else if (pcChoice === 2){
-        return "Paper";
-    } else {
-        return "Scissors";
-        }
 }
 
-console.log(getComputerChoice());
-
-function getHumanChoice(){
-    humanChoice = window.prompt();
-    return `${humanChoice}`;
-
- //   if (humanChoice === "paper"){
-//    return "Paper";
- //   }if (humanChoice === "rock"){
- //       return "Rock";
-//   }if (humanChoice === "scissors"){
-//        return "Scissors"
-//    }else{
- //       return "Invalid"
- //   }
+function gethumanChoice(){
+    let humanChoice = prompt("Enter your choice Rock, Paper or Scissors");
+    return humanChoice.toLowerCase();
 }
-console.log(getHumanChoice());
+  
 
-function humanScore(){
-    let hum = 0;
+
+let humanScore = 0
+let computerScore = 0;
+
+function playRound(humanChoice, computerChoice){
+    if (humanChoice === computerChoice){
+        console.log(`It's a Tie both of you selected ${humanChoice}`);
+
+    }else if ((humanChoice === "paper" && computerChoice === "Rock")||
+    (humanChoice === "scissors" && computerChoice === "Paper")||
+    (humanChoice === "rock" && computerChoice === "Scissors")){
+    console.log("You are the Best");
+    ++humanScore;
+    }else{console.log("Bip, Bop i'm the best");
+        ++computerScore;
+    }
+
 }
 
-function computerScore(){
-    let com = 0;
+for(let i = 0; i < 5; i++){
+ 
+const humanSelection = gethumanChoice();
+const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+}
+//console.log(humansScore());
+//console.log(computerScore());
+
+if (humanScore > computerScore){
+    console.log ("Human's are the best!");
+} else if (computerScore > humanScore){
+    console.log ("Bip, Bip pendejo!");
 }
 
+    
 
-console.log(humanScore())
-Human:1
-Computer:1
 
-;
+}
+
+playGame()
