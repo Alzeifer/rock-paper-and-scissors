@@ -3,19 +3,21 @@ function playGame(){
 
 
 function getComputerChoice(){
-    cChoice = Math.floor(Math.random() * 3);
-    if (cChoice === 0){
-        return "scissors";
-    } else if (cChoice === 1){
-        return "paper";
-    } else return "rock";
-
+   const choices = ["Rock", "Paper", "Scissors"];
+    const randomizer = Math.floor(Math.random() * 3);
+    return choices[randomizer];
 }
 
-function gethumanChoice(){
-    let humanChoice = prompt("Enter your choice Rock, Paper or Scissors");
-    return humanChoice.toLowerCase();
-}
+    let buttons = document.querySelector("button");
+    buttons.forEatch((button) => {
+        button.addEventListener("click", () => {
+            const humanSelection = button.id;
+            const computerSelection = getComputerChoice();
+
+            playRound(humanSelection, computerSelection);
+        });
+    });
+};
   
 
 
@@ -23,6 +25,7 @@ let humanScore = 0
 let computerScore = 0;
 
 function playRound(humanChoice, computerChoice){
+
     if (humanChoice === computerChoice){
         console.log(`It's a Tie both of you selected ${humanChoice}`);
 
@@ -37,25 +40,5 @@ function playRound(humanChoice, computerChoice){
 
 }
 
-for(let i = 0; i < 5; i++){
- 
-const humanSelection = gethumanChoice();
-const computerSelection = getComputerChoice();
-
-    playRound(humanSelection, computerSelection);
-}
-//console.log(humansScore());
-//console.log(computerScore());
-
-if (humanScore > computerScore){
-    console.log ("Human's are the best!");
-} else if (computerScore > humanScore){
-    console.log ("Bip, Bip pendejo!");
-}
-
-    
-
-
-}
 
 playGame()
